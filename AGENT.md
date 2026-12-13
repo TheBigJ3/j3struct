@@ -8,7 +8,7 @@ J3Struct is a skill that sets up the owner's projects: it interviews the owner, 
 - **Three tiers, by the owner's definitions.** Base: the same in every project. Partial dynamic: a fixed set of choices picked by one decision factor, one folder per choice. Full dynamic: many possible answers, scoped to one project, written from the interview. A rule goes in the lowest tier it holds for.
 - **One source per rule.** A rule two packs both need lives in the pack they both require, or in base. Never copy it.
 - **Generalize from real projects.** A pack comes from a project the owner built, named in its `sources:`. Product facts become `{{FULL: …}}` slots with the original as an example; the rule and its reason stay.
-- **Every new factor or choice** gets its question in `skills/j3struct/references/interview.md` and its row in the README's catalog table, in the same commit.
+- **Every new factor or choice** gets its question in `skills/j3struct/references/interview.md` and its row on its type's page in `docs/`, in the same commit.
 - **The catalog's own files follow the rules they teach:** rules only in `AGENT.md` files, no code comments in examples, the owner's voice (rule first, reason in one sentence).
 - **A push to `main` is a release.** Every install that updates gets it. Push only when the owner asks.
 

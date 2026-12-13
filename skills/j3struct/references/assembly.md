@@ -58,5 +58,5 @@ When the owner adds a platform, language, tool or rule worth reusing (the catalo
    - **Base:** holds in every project, whatever it's built on.
    - **Partial dynamic:** a fixed set of choices, picked by one decision factor. A new choice of an existing factor is a sibling folder (`platform/expo-mobile/` beside `platform/web-monorepo/`). A new factor gets a new question in `interview.md`.
    - **Full dynamic:** many possible answers, scoped to one project. Goes in `catalog/full/` as a template, or as a `{{FULL: …}}` slot inside a pack.
-3. Write the pack by `catalog-format.md`, generalized from the project it came from, and list it in `interview.md` and the README's catalog table.
+3. Write the pack by `catalog-format.md`, generalized from the project it came from, and list it in `interview.md` and on its type's page in `docs/`.
 4. Leave committing and pushing to the owner unless they ask; pushing is what publishes it to every install.
