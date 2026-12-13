@@ -1,0 +1,1 @@
+- `RequestContext` (`services/AGENT.md`) is service infrastructure every system uses, so it lives in `types/native`, never defined locally.

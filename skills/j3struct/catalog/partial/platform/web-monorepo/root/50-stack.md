@@ -1,0 +1,1 @@
+- **Hosting:** {{FULL: where compute, data and sites run, and what manages it. Example: "AWS for compute and data (ECS Fargate, Valkey, ClickHouse on EC2, S3, SES), CDK for all of it. Postgres on Neon, in the same AWS region: the one paid service outside AWS and Cloudflare. Cloudflare in front for DNS, CDN and organizer sites."}}

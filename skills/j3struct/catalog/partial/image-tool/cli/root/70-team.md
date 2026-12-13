@@ -1,0 +1,1 @@
+- **Images** are made with OpenAI's image API from the shell. Before generating any image, read `Docs/local/image-generation.md`: it is local to this machine and not in git. If it is missing, ask {{OWNER}} for it before generating anything.

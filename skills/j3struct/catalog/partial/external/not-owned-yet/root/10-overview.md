@@ -1,0 +1,2 @@
+
+**No {{FULL: what isn't owned yet, e.g. "domains"}} are owned yet.** Every {{FULL: e.g. "domain"}} in this repo ({{FULL: the placeholder names, e.g. `ticketbase.ai`}}) is a placeholder. Before any step that deploys, registers a domain, creates a cloud or payment resource, publishes a package, or submits anything external, stop and warn {{OWNER}} that it depends on the final names. Don't do it without their go-ahead.

@@ -1,0 +1,17 @@
+# src/shared/Core
+
+Building blocks every system uses: `Atomic`, `DataBuffer`, `Destructor`, `Follower`, `Registry`, `Signal`, `Spring`, `StateMachine`, `Validate`, `Value`. Designs: `Docs/systems/atomic.md`, `Docs/systems/registry.md`.
+
+- No game logic and no requires outside `Core/`. The folder must stay copyable into another game.
+- Every per-instance object owns one `Destructor`; connections, instances, threads and cleanup functions go through `destructorAdd`, and teardown is a single `destructorDestroy`.
+- State changes go through `stateFireInput` or a declared `timeout`/`timeoutTo`. There is deliberately no way to force a state; add a transition. The owner calls `stateStep` every frame to enforce timeouts.
+- Enter/exit hooks run inside the transition; one that needs another transition must `task.defer` it so transitions never nest.
+- `Signal` listeners run synchronously in connection order and must not yield.
+- `Value` fires `changed` only on `~=`; for tables, set a new table rather than mutating.
+- `Spring` and `Follower` are closed-form: they store the state at the last write and evaluate at read time (`os.clock()` unless a clock is injected). Never step them per frame; write only when the target or impulse changes. When a change belongs to a known moment (a networked event, a landing), write it at that moment with `springImpulseAt` / `springSetTargetAt` (`time` on the spring's clock; a time before the previous write lands at the previous write; `springCreate`'s `startTime` sets the first moment). Both work for numbers and `Vector3`s.
+  - `Spring`: x'' = s²(target − x) − 2·d·s·x' (d < 1 bouncy, 1 critical, > 1 sluggish). Sway, recoil, camera kick, UI. `springGetFrameEquivalent` converts a spring tuned as a per-frame Euler step into this form; `springGetPeakPerImpulse` gives how far an impulse of 1 moves it.
+  - `Follower`: (D + r)⁴(x − target) = 0; position through jerk stay continuous when the target jumps, at about 4/r s of lag. For smoothing stepped inputs such as network positions.
+- Every change made of several parts (items, money, anything that must happen whole) runs in `Atomic.atomicRun` and changes state only through Atomic's functions (`atomicSet`, `atomicIncrement`, `atomicInsert`, `atomicRemove`, `atomicStep`, `atomicUndo`), so it rolls back completely. Never change such state directly, never yield inside a run, and send anything that can't be undone (network, effects) through `atomicDefer`. Containers report every amount change with `atomicMove`; creation and destruction are declared with `atomicCreate` / `atomicDestroy` and a reason.
+- `Validate` holds the checks for values that came from a client. Blink lets NaN and infinity through its number and vector fields, and any bytes through a string, so every remote handler runs these on what it keeps. A new kind of client value gets its check here, with a test in `tests/core/`, never inline in a handler.
+- `Registry` is how content that is one file per entry is kept: `registryLoad` reads a folder of modules in name order, gives each a saved id and a name, and records every file it refused in `problems` instead of erroring. Each kind of content has one wrapper module that owns its registry; nothing else reads a content folder.
+- `DataBuffer` is the only way bytes are written or read for saves and compact wire formats: varints for counts and ids, zigzag for small signed numbers, length-prefixed strings. A reader that runs past the end or meets a malformed value errors; the caller decides whether that is corrupt data.

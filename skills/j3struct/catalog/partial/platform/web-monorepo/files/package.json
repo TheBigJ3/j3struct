@@ -1,0 +1,22 @@
+{
+  "name": "{{SCOPE}}",
+  "private": true,
+  "packageManager": "npm@11.6.0",
+  "workspaces": [
+{{IF backend/node-ts}}    "shared",
+    "backend",
+{{END}}    "packages/*",
+{{IF frontend/react-vite}}    "apps/*",
+{{END}}    "infra"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "2.11.2"
+  }
+}

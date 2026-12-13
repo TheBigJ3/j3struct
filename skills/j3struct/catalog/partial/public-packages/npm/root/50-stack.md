@@ -1,0 +1,1 @@
+- **Public packages:** TypeScript with the fewest dependencies possible. They run inside {{FULL: whose apps install them, e.g. "organizers' apps"}}, so they never pull in {{PROJECT}}'s app stack (`packages/AGENT.md`).

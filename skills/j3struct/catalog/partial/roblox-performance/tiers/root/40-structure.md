@@ -1,0 +1,1 @@
+- **Performance first.** Before designing or adding a system, answer the checklist in `Docs/systems/performance.md`: its limit, its cost at that limit, no per-object loops (timed work goes in one scheduler), distance tiers, network only to interested clients, a stress test at the limit. No system is a quick add.

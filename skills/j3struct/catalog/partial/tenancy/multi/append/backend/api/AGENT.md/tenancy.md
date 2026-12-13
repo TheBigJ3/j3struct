@@ -1,0 +1,3 @@
+- For a permission on tenant data, `context.tenant` is the `RequestContext` (`services/AGENT.md`), and every service on tenant data gets it as its first argument: `accountRename(context.tenant, params.accountId, params.name)`.
+- A handler acts on `context.tenant`, never on a tenant id from its params: the tenant is what the permission was checked against.
+- {{FULL: how the tenant transaction opens and closes around a handler, e.g. TicketBase: "`routeRespond` opens it, commits a write before answering and a read after, and rolls back on any error, so a handler never begins or commits one itself. Work that must wait for the commit, like enqueuing a job, goes in `context.tenant.afterCommit(work)`"}}

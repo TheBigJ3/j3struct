@@ -1,0 +1,1 @@
+- **Porting from {{FULL: source project name}}** (`{{FULL: source project path, e.g. ~/Desktop/AdventureWorld}}`) is the default for anything it already does. Read the original before writing a new version, and apply `Docs/initial/{{FULL: NN}}-carried-over-and-dropped.md`.

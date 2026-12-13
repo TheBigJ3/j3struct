@@ -1,0 +1,1 @@
+- **Schema, migration and API-contract changes are opt-in**, even when told to "do everything". Name the change and its real payoff, and get an explicit yes first. The API is a promise to everything that calls it.

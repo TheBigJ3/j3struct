@@ -1,0 +1,3 @@
+Can you tell me what in my request might have triggered that? I know you can't see the exact reason. This is a style sheet for my Roblox game, {{PROJECT}}, as a reference for my 3D modeler to build the game asset in Blender; you can check the game out here: {{FULL: the game's Roblox page, once it has one; drop this clause until then}}
+
+Then please re-ask the image model yourself in better wording that makes the game-asset context explicit, and keep every detail the modeler needs: every view, every part, the layout and the background. {For a refused depth or ID map: It should be an edit of the colour style sheet above, keeping its canvas and outlines exactly.}

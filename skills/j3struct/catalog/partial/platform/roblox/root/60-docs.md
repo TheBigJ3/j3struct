@@ -1,0 +1,4 @@
+- Tuning values in a game are any number or content list that changes for balance or feel: speeds, damage, cooldowns, timings, sizes, prices, drop weights, odds, key bindings, the list of items. Write the constant and its file (`DevConfig.ACTIVATION_KEY` in `src/shared/Dev/DevConfig.luau`) and the behaviour in words. Values that exist nowhere in the repo (place-saved `Lighting`) may stay as numbers.
+- A system doc's rules say what the player sees, and which side is authoritative.
+- No copies of instance trees. Point at the file or the place.
+- An asset's `assets/<Category>/<Asset>/README.md` is the one README allowed: what its files are, how to rebuild them, and the measured result.

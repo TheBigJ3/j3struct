@@ -1,0 +1,1 @@
+- For a permission on tenant data, `identify` also returns the `tenant` it checked the permission against, loaded in the same statement. It throws a `UserError` when the request doesn't say which tenant ({{FULL: how a request names its tenant, e.g. TicketBase: "a key's own environment, or the `TicketBase-Environment` header beside a session"}}).

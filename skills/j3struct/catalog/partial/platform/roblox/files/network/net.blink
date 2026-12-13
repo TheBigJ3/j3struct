@@ -1,0 +1,5 @@
+option ClientOutput = "../src/client/Net/Client.luau"
+option ServerOutput = "../src/server/Net/Server.luau"
+option Casing = Pascal
+
+{{APPEND events}}

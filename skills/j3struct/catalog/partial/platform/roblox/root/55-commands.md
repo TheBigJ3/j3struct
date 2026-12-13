@@ -1,0 +1,6 @@
+- `./scripts/setup.sh`: installs Rojo, Lune, luau-lsp and Wally (Aftman) and Blink (pinned, checksum-verified into `tools/bin`).
+- `wally install`: fetches packages into `Packages/`. Rojo maps it to `ServerScriptService.Packages`.
+- `rojo serve`: syncs into Studio (connect from the Rojo plugin).
+- `./tools/bin/blink network/net`: regenerates networking after editing `network/net.blink` (`--watch` while iterating).
+- `./scripts/check.sh`: type-checks everything with luau-lsp. It must report no errors before committing.
+- `./scripts/test.sh`: runs every Lune unit test (`tests/**/*.test.luau`, see `tests/AGENT.md`). It must pass before committing.

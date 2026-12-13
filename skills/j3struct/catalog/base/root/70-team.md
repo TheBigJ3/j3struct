@@ -1,0 +1,8 @@
+- **No code comments of any kind**{{IF language/luau}} beyond the one-line exception in "Code style"{{END}}: put meaning in names and structure. Check the diff, and anything a subagent wrote, for comments before calling work done.
+- **No Claude attribution** in commits or PRs (see Git).
+- **Performant by default.** Everything is built as performant as it can be without giving up the features asked for, whether or not the project picked a performance pack. Suggest removing or changing a feature when it costs too much, but change it only once {{OWNER}} approves, or when the request or context makes clear that removing or changing it is what's wanted.
+- **Replace only what was named.** Change only the part asked for, fix what breaks because of it, and list the rest as follow-ups.
+- **Don't invent product concepts** (new entities, statuses, features). Build only what {{OWNER}} asked for or what a decision doc lists.
+- **Existing code that predates a rule is not a precedent.** Write new code by the rule; don't copy the drift, and don't mass-rename untouched files unless asked.
+- **Warn before big changes** (see Git) and suggest a branch.
+- **Commit only when asked.** When sessions share a working tree, commit by pathspec, never by folder.

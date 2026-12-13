@@ -1,0 +1,11 @@
+/tools/
+sourcemap.json
+*.rbxl.lock
+*.rbxlx.lock
+.DS_Store
+Packages/
+__pycache__/
+*.blend1
+.env
+Docs/local/
+.studio/

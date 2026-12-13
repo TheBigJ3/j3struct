@@ -1,0 +1,10 @@
+# Frosted ice
+
+Researched 2026-11-12: two 80.lv Substance Designer ice breakdowns (Vladislav Kiselev, 2026; Zahar Scherbov, 2019). Tried on the Frost Crystal Karambit's handle in Blender renders; not yet checked in Studio.
+
+- **Opaque, with the depth painted.** Scherbov's ice has no translucency: its depth is layered grey masks, the top layer brightest and sharpest and each deeper one fainter, and its colour is two colours blended by one grey mask, which a mono map and a tint already do.
+- **Frost goes in the colour map.** Kiselev makes the snow and frost traces at three sizes (large, medium, small) and adds most of them to the colour alone, so they don't disturb the surface.
+- **Soft frost patches over flat facets: the owner's pick (2026-11-12).** The first round painted the handle as flat facets with bright lines on the cut edges, and the frost as soft patches over them: a large patch mask, fine speckle inside the patches, and thin filaments (the ridges of a noise). It reads as marbled, frosted ice. A later round replaced the patches with vector-drawn fern fronds growing from the facet edges, and the owner turned it down: "now its just a bunch of frost decals on the handle". The first round's maps are kept in Slash's `assets/Weapons/Karambit/Skins/Frost/build/handle_v1/`.
+- **Frost white, clear ice a pale blue, under a light tint.** The colour map can run from white to a colour (`tinting.md`), so the frost is painted white and the clear ice a pale blue (0.78, 0.86, 0.93), with the tint set to the frost's colour (206, 229, 249). Frost comes out as the tint and the ice as a deeper blue of it. With a grey-only map the two differed only in brightness, and the handle read as one flat blue.
+- **Roughness and metalness follow the frost:** clear ice as the crystal recipe (roughness 0.16, metal 0.75), frost rough and nearly non-metal (0.6, 0.12), so the clear patches glint and the frost stays matte.
+- **Flat facets, lines only on the cut edges.** A carved face that isn't planar is left as flat triangles painted one grey, and the bright lines go only on the edges the sheet draws. A line on every triangle edge read as a wire mesh.

@@ -1,0 +1,1 @@
+- **Designs start in Figma** as at least three versions to pick from when the work is big or the best look isn't clear, never straight as {{IF platform/web-monorepo}}components or code{{END}}{{IF platform/roblox}}Roblox UI{{END}}. Read `Docs/design/AGENT.md` before any Figma call.

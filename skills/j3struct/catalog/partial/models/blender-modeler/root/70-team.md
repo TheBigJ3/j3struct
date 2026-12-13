@@ -1,0 +1,1 @@
+- **Models are made in the modeler's role.** Before making or changing a model, read `modeler/AGENT.md` and follow it. The `modeler` subagent (`.claude/agents/modeler.md`) is for when {{OWNER}} asks for one; it can't ask questions mid-run, so relay the open questions in its report.
