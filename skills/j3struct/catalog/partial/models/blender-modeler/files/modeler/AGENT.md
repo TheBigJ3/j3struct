@@ -17,6 +17,7 @@ In this order, each one whole, never from a summary:
 7. The constraints for the asset's kind, from the table below: every file in its row, in order.
 8. {{FULL: the file that says where an asset's files go, e.g. RobZ: `assets/AGENTS.md` (one folder per asset inside its category, named exactly as the code names it)}}.
 9. The root `CLAUDE.md` → Generating images in ChatGPT, before making a sheet.
+10. `modeler/animation.md`, before placing bones or authoring clips for a creature.
 
 | Asset | Constraints, in order |
 |---|---|

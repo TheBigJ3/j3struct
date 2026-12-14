@@ -25,6 +25,7 @@ The maps stay light greyscale and the tint gives the colour (`modeler/standards.
 | {{FULL: one row per colour group with its default tint, and any fixed-colour detail painted under a `TintMask` with its colour, e.g. body paint, trim, glass, a fixed decal}} | |
 
 <!-- guidance, removed when written:
+- Add a "Creature motion" section only if the game has animated creatures: how its creatures move, on top of `modeler/animation.md`, e.g. Drive To Steal: every step a clear weight transfer and a springy recovery, loose parts following with a short delay, a quiet idle stance with brief species-specific gestures of curiosity, flex concentrated toward free tips so the voxel silhouette holds.
 - Add a "Condition ladder" section (a table of stages: shape, paint and wear, metal, glow) only if an asset's tier or rarity changes how worn or refined it looks, as in RobZ.
 -->
 

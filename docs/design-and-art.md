@@ -18,7 +18,7 @@ The interview asks for your Figma link. Big or uncertain work starts as at least
 
 Models start from reference sheets drawn to a measurable contract, are built in Blender against them, checked with measuring tools, and exported as geometry with their maps applied in Roblox. The game's art direction and the constraints for each kind of asset are filled in per game.
 
-Colour maps are painted in light greyscale and the colour is set in Roblox with a tint, so a new colour never needs a new texture. The rules carry what Slash's models taught: build the form the sheet shows instead of painting it, keep metal from going white, export meshes unrotated and set them up in Roblox, and upload no image with blood in it.
+Colour maps are painted in light greyscale and the colour is set in Roblox with a tint, so a new colour never needs a new texture. The rules carry what Slash's models taught: build the form the sheet shows instead of painting it, keep metal from going white, export meshes unrotated and set them up in Roblox, and upload no image with blood in it. Creatures get a rigging and animation guide: rigs planned from their key poses, flexible tips on fixed bases, walks with real weight, idles with personality, and seamless looping previews.
 
 If the game uses classic studs, the modeler also gets a stud grid: every studded surface fits whole studs, one stud size per visible piece, with every visible face covered. It comes with Drive To Steal's Blender methods for voxel and curved models and its stud texture.
 
