@@ -1,0 +1,1 @@
+| `classic-studs.md` | studded voxel construction, stud spacing across folds, stud cells and tangent-plane UVs on curved surfaces, swept edges on raised layers; Drive To Steal's chicken, egg and buggy as worked examples |

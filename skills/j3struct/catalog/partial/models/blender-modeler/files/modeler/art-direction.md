@@ -5,6 +5,7 @@ The look of every mesh in {{PROJECT}}: its shapes, its textures and its conditio
 ## Decided
 
 - {{FULL: the look's decisions, each with who made it and why, e.g. RobZ: one look for every mesh, stylized PBR, low poly in shape count but never flat low poly; not photoreal; condition follows tier, so the lowest tier is the most worn}}
+{{APPEND look}}
 
 ## Shapes
 
@@ -17,9 +18,11 @@ The look of every mesh in {{PROJECT}}: its shapes, its textures and its conditio
 
 ## Palette
 
-| Use | Base |
+The maps stay light greyscale and the tint gives the colour (`modeler/standards.md` → Colour), so the palette is a list of default tints.
+
+| Colour group | Default tint |
 |---|---|
-| {{FULL: one row per material colour the painting varies around, never a flat fill, e.g. RobZ: cream enamel `#E2D6BA`, blue-grey steel `#68767F`, rust `#96522A`}} | |
+| {{FULL: one row per colour group with its default tint, and any fixed-colour detail painted under a `TintMask` with its colour, e.g. body paint, trim, glass, a fixed decal}} | |
 
 <!-- guidance, removed when written:
 - Add a "Condition ladder" section (a table of stages: shape, paint and wear, metal, glow) only if an asset's tier or rarity changes how worn or refined it looks, as in RobZ.

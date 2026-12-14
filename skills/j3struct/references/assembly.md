@@ -5,7 +5,7 @@ How the picked packs become a project. Read `catalog-format.md` first for the pa
 ## Order
 
 1. **Resolve the pack set.** `base`, plus one choice per partial factor the interview answered with something other than none. Check every pack's `requires` and `excludes`; a missing requirement is added and named to the owner, a conflict is asked about.
-2. **Copy files.** For each pack, base first, then partial packs in the order of the factors in `interview.md`, copy `files/` into the project, keeping each file's mode (the scripts are executable). A path two packs both write is an error in the catalog: stop and report it.
+2. **Copy files.** For each pack, base first, then partial packs in the order of the factors in `interview.md`, copy `files/` into the project, keeping each file's mode (the scripts are executable). Binary files (images) are copied unchanged and skipped by every later step. A path two packs both write is an error in the catalog: stop and report it.
 3. **Fill pack-file markers**, as `catalog-format.md` → "Fragments into pack files" defines them: every `{{RULES factor/choice}}` with that pack's `rules.md`, then every `{{APPEND section}}` with the matching `append/` fragments in pack order. A marker nothing fills is removed with its line.
 4. **Build the root `AGENT.md`** from the section keys in `catalog-format.md`, in key order. For each key: its heading from the table, then the full-dynamic template's text (`catalog/full/root-*.md`) where the key is full, base's fragment where base has one, then every pack's `root/<key>.md` appended. Sections with nothing in them are left out.
 5. **Build the root `CLAUDE.md`**: base's file, then every pack's `root-claude/*.md` in key order.
@@ -14,7 +14,7 @@ How the picked packs become a project. Read `catalog-format.md` first for the pa
 8. **Write every `{{FULL: …}}` slot** from the interview answers, using the slot's text as the brief and its example as the voice. A slot with no answer: write the best-supported line, mark it "Claude's pick, not confirmed", and add a row to the open-questions file. Never leave a `{{` in the result.
 9. **Write the full-dynamic files**: one `Docs/initial/NN-<area>.md` per area from `catalog/full/initial-decision.md`, numbered in reading order, the carried-over file (if porting) second to last and open questions last; then fill the table in `Docs/initial/README.md`. Write a folder `AGENT.md` from `catalog/full/folder-agent.md` only for a folder with rules of its own.
 10. **Strip guidance.** Remove every `<!-- guidance … -->` block.
-11. **Check.** `grep -rn '{{' .` returns nothing. No `.md` file in the result describes a folder's contents. No code file has a comment. The cascade example in the root `AGENT.md` names a path and chain that exist.
+11. **Check.** `grep -rIn '{{' .` returns nothing (`-I` skips binary files). No `.md` file in the result describes a folder's contents. No code file has a comment. The cascade example in the root `AGENT.md` names a path and chain that exist.
 12. **Write `.j3struct.json`** at the project root (below).
 13. **Run setup.** For each pack whose `pack.md` has a `## Setup` section, in pack order, run its commands and check each one. The proposal named them, so the owner's go covers them. A command that fails stops setup: report it with its output, and leave the files as written.
 

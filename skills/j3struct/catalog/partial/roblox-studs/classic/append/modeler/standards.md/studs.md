@@ -1,0 +1,11 @@
+## Stud grid
+
+Studded geometry and its UVs are designed together. One repeat is the width of a stud plus the gap to the next. Every studded span fits a whole number of repeats, in both directions (Drive To Steal's rule).
+
+- **One stud size and spacing per component the player sees as one piece.** It holds across the whole surface: changes in paint, mesh splits, UV seams and moving parts that belong together. A change in viewing angle or prominence alone never justifies a new density.
+- **Change scale only across a visible component boundary**, when the design calls for it. Drive To Steal's Grasslands Egg has larger studs on its raised grass because the grass reads as a separate layer on the dirt; its chicken keeps one scale from crown to belly and tail, and only its raised wings take smaller studs. Scale the stud and its gap together, and fit a whole number of smaller cells along each larger cell's edge.
+- **Cover every visible face of a studded component:** sides, step walls, rims, caps, undersides, attachment edges and faces revealed by motion. The grid carries on behind attachments. When a face is awkward, fit the grid or change the shape; never blank a patch or shrink one row to hide a bad fit. The gaps between studs are part of the grid.
+- **Steps, cutouts and density changes fall in the gaps between studs.** Adjoining pieces and paint changes share one grid origin, and the silhouette and working dimensions stay intact.
+- **Vertices on every cell's corners, each cell fanned from a vertex at its centre**, with the cell's UVs projected onto its tangent plane. A triangle edge that crosses a stud bends it: the first Grasslands Egg stitched rings of unrelated vertex counts with thin triangles, and its dome studs came out kinked and sheared (2026-12-13).
+- **Measure along the surface, after modifiers.** On a taper, each ring gets its own whole repeat count with its circumference divided evenly by it. Seams close in a gap. Across a fold, measure between stud centres with the two faces unfolded flat; the straight line through the corner understates the spacing.
+- **Check the assembled model at gameplay distance and close up.** Follow the rows round the back, over joins and onto the caps, and fix clipped studs, drift, stretching and empty strips before baking (`modeler/proven-methods/classic-studs.md`).

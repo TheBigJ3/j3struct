@@ -21,7 +21,7 @@ Base, and every choice of every partial factor, is a pack:
   root/          fragments merged into the project's root AGENT.md, named by section key
 ```
 
-`files/` and `root/` are each optional. A pack that installs tools lists the commands under `## Setup` in its `pack.md`.
+`files/` and `root/` are each optional. A pack that installs tools lists the commands under `## Setup` in its `pack.md`. A binary file in `files/` (an image) is copied unchanged: markers and placeholders live only in text files.
 
 ### pack.md
 

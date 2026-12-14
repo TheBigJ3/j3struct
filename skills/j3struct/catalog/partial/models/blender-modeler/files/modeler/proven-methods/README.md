@@ -10,3 +10,4 @@ How to get a look in Roblox, tested in Studio or researched, so a build starts f
 | `frosted-ice.md` | opaque ice with painted depth and frost |
 | `pearl-and-abalone.md` | a pearly shimmer and a second hue on one tinted mesh |
 | `branching-tubes.md` | coral, vines, roots, tentacles: a vertex line with a Skin modifier and a Subdivision Surface, stretched over the part it lies on |
+{{APPEND methods}}

@@ -39,18 +39,21 @@ A sheet build is made once, so nothing in it is cut down to save compute or time
 
 ## Colour: tinted in Roblox
 
-Every skin is built mono, so a colour can be changed in Roblox and a variant is a new tint, not a new texture set (the owner's direction for Slash's skins; a constraint file that paints in full colour overrides it).
+Every model's tintable colour is authored in light greyscale, so Roblox can change its colour without replacing its texture. This holds for every asset, not only skins (Drive To Steal's rule, grown from Slash's mono skins).
 
-- **Every Color map runs from white to any colour, and the tint multiplies it.** Roblox multiplies `SurfaceAppearance.Color` into the map: white comes out as exactly the chosen tint, and a coloured area as tint × its colour, so a player's tint shifts the whole palette with it. Grey shading, facets and detail darken it; a coloured area adds a second hue that follows the tint (`modeler/proven-methods/tinting.md`). A tint can only darken, so keep the map light and the brightest areas white. Anything meant to read brighter than its colour (a glint, a lit edge) comes from metalness and roughness, not the map.
-- **One mesh per colour group.** The tint covers one whole `SurfaceAppearance`, so each part that takes its own colour is its own mesh in the export: the blade, the gems, the metal fittings, an inlay, the grip.
-- **Metalness and roughness stay per material** (gold metallic, leather matte, crystal as in `modeler/proven-methods/`).
-- **Previews show it tinted,** and the report gives the tint RGB used for each group, so Studio gets the same values.
+- **Paint tintable Color map regions in greyscale.** Keep the brightest areas near white and the surface's shading and detail in grey. `SurfaceAppearance.Color` multiplies the map, so dark values stay dark and a coloured map limits the colours a tint can reach. The normal, roughness and metalness maps keep the material's relief and finish.
+- **Choose colour groups deliberately.** One `SurfaceAppearance.Color` tints the whole appearance. Use a `TintMask` for a tintable region beside fixed-colour details, or separate meshes and appearances where colours change independently. Don't split a continuous piece just to colour it when a mask does the job (`modeler/proven-methods/tinting.md`).
+- **A tint can only darken.** Anything meant to read brighter than its colour (a glint, a lit edge) comes from metalness and roughness, not the map.
+- **Metal never ends near white.** Near-white steel renders as a blank white shape in Roblox, whiter still in thumbnails and item viewports, and white detail on it (frost, icing) vanishes. Paint it a step darker and set its tint in Studio until it reads as metal in both the world's light and the item light (`modeler/proven-methods/shiny-metal.md`).
+- **Preview several tints**, a light one and a saturated one, and check that fixed details and seams stay right. The report gives each group's default tint RGB, so Studio gets the same values.
 
 ## Triangle budget
 
 - The guideline is under 10k per weapon (Slash's `docs/guides/weapon-art-pipeline.md`), unless the asset's constraint file sets a budget; a detailed paid skin may reach about 15k, because few players own it. Every mesh stays under 20k.
 - Spend triangles on the silhouette and on facets the sheet shows. Never trim visible detail to hit a number; do cut faces the player can't see (a cup's floor under its eggs, the inside of a closed handle).
 - Report the count with the result.
+
+{{APPEND studs}}
 
 ## Geometry
 
@@ -103,4 +106,5 @@ Ways to get a look that have been tested in Studio or researched (crystal and ge
 - Renders from every side with the baked maps, read at full size. Look for marks that start or stop at a polygon edge, slivers, colour on the wrong part, and seams.
 - A flat grey world render, to tell lighting apart from texture.
 - Triangle count per mesh, the overlap test for moving parts, and a folding knife still closing.
+- No blood or gore in any map, sheet or picture: no red drips, pools or spatter, no raw flesh. Roblox moderation gave the owner an account warning over Slash's Skewered Butterfly's colour map, and moderated images also break in game. Food reads cooked; stains read as dirt, grease or rust, never red liquid.
 - No visible coplanar overlaps: `modeler/tools/overlaps.py` lists none outside faces hidden inside another solid. Pieces meet end to end instead of crossing (RobZ's Dirty Washer's soap dish rails and bars flickered in Studio).

@@ -15,6 +15,7 @@ Checked on 2026-10-30 against the sources at the end. Recheck them if this date 
 | One material per mesh. | A part with two looks (steel + wrap) is either two meshes, or one mesh whose atlas paints both. |
 | From 2026-06-16 the importer converts metres at **25:7 studs per metre**. `Scale Unit = Studs` is unchanged. | Model at real size in metres and import with `Scale Unit = Meter`, unless the constraint file builds in studs (1 Blender unit = 1 stud, `Scale Unit = Studs`). |
 | Studio's importer only turns **image** maps into a `SurfaceAppearance`, splits a packed glTF metallic-roughness image into two, and re-encodes everything. | **Don't let the importer handle textures.** Import geometry only; upload the four PNGs yourself and plug them in (below). |
+| A Blender FBX rig (metres, `apply_unit_scale` on) through Import 3D with Rig Type Custom and Scale Unit Meter came in **28× too big**: centimetres read as studs (2026-11-08, Slash's OTTAH rig). | Scale the Model to its intended height with `Model:ScaleTo`, keeping the root bone in place. Blender −Y front lands on Roblox −Z. |
 
 ## Materials
 
@@ -54,13 +55,15 @@ The classic failure is **dark color + metalness 1**: Roblox renders it nearly bl
    - Make Double Sided off, Add to Workspace on; Anchored as the constraint file says.
    - Check the preview: part names match Blender, triangle count is what you expect, no warnings.
 3. Import. Studio uploads the meshes under the place's owner and adds a Model with one `MeshPart` per object.
-4. **Check orientation** at the origin against the asset's constraint file (Slash's weapons: handle along +Y, tip up, cutting edge toward the parts' **−Z**, Studio's Front face, flats ±X). Studio's importer has been seen to turn glTF files 180° about Y. Fix a wrong facing in Blender and re-export, so the source matches, never by rotating it in Studio.
+4. **Check orientation** at the origin against the asset's constraint file (Slash's weapons: handle along +Y, tip up, cutting edge toward the parts' **−Z**, Studio's Front face, flats ±X). Studio's importer has been seen to turn glTF files 180° about Y.
+   - The mesh is exported unrotated, in the sheet's own orientation. How a held asset is held and which way it faces is set in Roblox by moving and rotating the part it is held by (Slash's `Grip`), and its rigging (that part, welds, holds) is done in Roblox too. The importer's turn is undone the same way. Never bake a facing turn into the mesh, and keep viewmodel-camera maths and first-person renders out of build and export scripts (Slash's Trophy: a 33.7° turn baked into the mesh was thrown out).
+   - An asset nobody holds is turned as a whole Model in Studio.
 5. On every `MeshPart`: the settings the asset's constraint file lists. Slash's viewmodel weapons: `RenderFidelity = Precise` (viewmodels are always close), `CollisionFidelity = Box`, `CanCollide` / `CanQuery` / `CanTouch` off, `Massless` on, `DoubleSided` off.
 6. Later changes to the mesh: re-export the `.glb`, then right-click the model → **Reimport**. Reimport has been seen to drop the meshes' welds and reset their CFrames and orientation; check every weld, the part positions and the facing afterwards, and that the stored model is still where the game looks for it.
 
 ## 6. Apply the textures
 
-1. Upload the four PNGs: **Window → Asset Manager → Bulk Import** (or right-click Images → Add Images). Uploads are stored at full resolution. New images can take a few minutes to pass moderation before they render.
+1. Only once {{OWNER}} has imported the mesh, upload the four PNGs: **Window → Asset Manager → Bulk Import** (or right-click Images → Add Images). Uploads are stored at full resolution. New images can take a few minutes to pass moderation before they render.
 2. Right-click each image → **Copy Asset ID**.
 3. Insert a `SurfaceAppearance` into **each** `MeshPart` (parts that share one atlas all get the same four ids) and set:
    - `ColorMap` = `rbxassetid://<Color id>`
@@ -71,6 +74,14 @@ The classic failure is **dark color + metalness 1**: Roblox renders it nearly bl
 4. Leave `MeshPart.TextureID` empty.
 5. Judge it properly: File → Studio Settings → Rendering, **Quality Level** and **Edit Quality Level** at maximum. If 2048 maps look no sharper than 1024 in Studio, turn on File → Beta Features → *4k Texture Rendering* and restart (published games already have it). Textures stream in: the first second is blurry; that is not the texture.
 6. Compare side by side with the Blender preview; differences in roughness or brightness are fixed in the maps, never with Part `Color`, `Reflectance` or `Material` overrides.
+
+### When it looks wrong in Studio
+
+A freshly imported model that reads too dark, bluish or flat gets these checks in order, before any map or tint changes. Change the art only if the item light still shows it wrong (Slash's Gingerbread Karambit took many rounds blaming mips, UVs and normals before one roughness map turned out not to have loaded).
+
+1. **Every uploaded map loads.** Read each id back with `AssetService:CreateEditableImageAsync(Content.fromUri(id))`: an upload can return an id that later fails to load. A part whose roughness map failed renders dark and sky-tinted while parts sharing the other maps look fine.
+2. **Judge colour in the game's item light**, its thumbnail or its inventory viewport, not on a model floating in the workspace, whose flat faces sit edge-on to the sun and read near black.
+3. **Test `SurfaceAppearance` changes on a fresh instance.** Edits in place in Edit mode don't refresh reliably: destroy it and create a new one with every property set before parenting it.
 
 ## Mappings: which maps go on which part
 

@@ -1,0 +1,1 @@
+- **Studded surfaces are built on their stud cells during the blockout** (`modeler/standards.md` → Stud grid): size the geometry and place the boundary loops in whole repeats, change the shape by whole cells when a row doesn't fit, and recheck the spacing after bevels and subdivision.

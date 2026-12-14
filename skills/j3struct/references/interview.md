@@ -41,6 +41,7 @@ Every one of the owner's projects started the same way: the owner explained what
 | Q24 | Roblox: **an in-game dev and admin console?** | `roblox-dev/*` | partial: `cmdr`, none |
 | Q25 | Roblox: **scale work and visuals to the device?** Performance tiers, distance tiers, frame budgets | `roblox-performance/*` | partial: `tiers`, none |
 | Q26 | Roblox: **replicate characters with the game's own code?** | `roblox-character/*` | partial: `replication`, none |
+| Q27 | Roblox, only if Q14 is yes: **do the models wear classic Roblox studs?** Drive To Steal's stud grid, laid out in whole repeats with big studs on the main feature | `roblox-studs/*` | partial: `classic`, none |
 
 ## Personal questions
 
